@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <p class="eyebrow">Enfócate mejor</p>
+      <h1>Pomodoro</h1>
+      <p class="subtitle">Trabaja en bloques, descansa con intención.</p>
+    </header>
+
+    <main class="card" aria-live="polite">
+      <div class="mode-tabs" role="tablist" aria-label="Modo de temporizador">
+        <button class="tab active" role="tab" aria-selected="true" data-mode="work">Trabajo</button>
+        <button class="tab" role="tab" aria-selected="false" data-mode="short">Descanso corto</button>
+        <button class="tab" role="tab" aria-selected="false" data-mode="long">Descanso largo</button>
+      </div>
+
+      <div class="timer-wrap">
+        <div class="progress-ring" aria-hidden="true">
+          <svg viewBox="0 0 260 260">
+            <circle class="ring-bg" cx="130" cy="130" r="120"></circle>
+            <circle class="ring-fg" id="progressCircle" cx="130" cy="130" r="120"></circle>
+          </svg>
+        </div>
+        <div class="timer-display">
+          <p class="mode-label" id="modeLabel">Tiempo de enfoque</p>
+          <div class="time" id="timeDisplay">25:00</div>
+          <p class="cycle-info" id="cycleInfo">Pomodoro 1 de 4</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="startPauseBtn">Iniciar</button>
+        <button class="btn btn-secondary" id="resetBtn">Reiniciar</button>
+        <button class="btn btn-ghost" id="skipBtn" title="Saltar al siguiente ciclo">Saltar</button>
+      </div>
+
+      <div class="pomodoro-count">
+        <span class="count-label">Pomodoros completados hoy:</span>
+        <span class="count-value" id="pomodoroCount">0</span>
+      </div>
+    </main>
+
+    <section class="settings card">
+      <button class="settings-toggle" id="settingsToggle" aria-expanded="false" aria-controls="settingsPanel">
+        <span>Personalizar tiempos</span>
+        <span class="chevron" id="chevron">▾</span>
+      </button>
+      <div class="settings-panel" id="settingsPanel" hidden>
+        <div class="settings-grid">
+          <label class="field">
+            <span>Trabajo (min)</span>
+            <input type="number" id="workMinutes" min="1" max="120" value="25">
+          </label>
+          <label class="field">
+            <span>Descanso corto (min)</span>
+            <input type="number" id="shortMinutes" min="1" max="60" value="5">
+          </label>
+          <label class="field">
+            <span>Descanso largo (min)</span>
+            <input type="number" id="longMinutes" min="1" max="60" value="15">
+          </label>
+          <label class="field">
+            <span>Pomodoros por ciclo</span>
+            <input type="number" id="pomodorosPerCycle" min="2" max="8" value="4">
+          </label>
+        </div>
+        <div class="settings-actions">
+          <label class="toggle-field">
+            <input type="checkbox" id="soundEnabled" checked>
+            <span>Sonido al finalizar</span>
+          </label>
+          <button class="btn btn-small" id="saveSettingsBtn">Guardar</button>
+        </div>
+        <p class="settings-note" id="settingsNote" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Consejo: durante un pomodoro, trabaja en una sola tarea.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
